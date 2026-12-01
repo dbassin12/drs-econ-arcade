@@ -17,7 +17,7 @@ function content() {
   const block = blocks.map((b) => b.replace(/^<script>|<\/script>$/g, '')).find((b) => /const CHECK = /.test(b));
   assert.ok(block, 'the content block exists');
   const sandbox = {};
-  vm.runInNewContext(block + '\n;this.__out = { tidy, money, dec, multText, spendingMultiplier, taxMultiplier, rounds, totals, TRADE, RING, RING_BILL, RING_START, RING_STEPS, RING_END, GAIN, gainRows, CHAIN, chainLine, LAB, labNote, FORMULAS, EXAMPLES, MISTAKES, CHECK, endMessage };', sandbox);
+  vm.runInNewContext(block + '\n;this.__out = { tidy, money, dec, multText, spendingMultiplier, taxMultiplier, rounds, totals, TRADE, RING, RING_BILL, RING_START, RING_STEPS, RING_END, GAIN, gainRows, CHAIN, chainLine, LAB, labNote, FORMULAS, EXAMPLES, MISTAKES, CHECK, endMessage, MUSIC, noteHz, musicStepSeconds, musicStep };', sandbox);
   return sandbox.__out;
 }
 
@@ -180,6 +180,49 @@ test('check questions: tagged, four options, and every numeric key recomputed', 
   });
   assert.ok(numeric >= 6, 'most of the check is calculation');
   assert.ok(letters.size >= 3, 'the key is not always the same letter');
+});
+
+test('the music: eight bars in C major, every tune note inside its chord, quiet by design', () => {
+  assert.equal(C.noteHz('A4'), 440);
+  assert.ok(Math.abs(C.noteHz('C4') - 261.626) < 0.01);
+  assert.ok(Math.abs(C.noteHz('C6') - 1046.502) < 0.01);
+  assert.ok(Math.abs(C.musicStepSeconds() - 60 / C.MUSIC.bpm / 2) < 1e-12);
+  assert.ok(C.MUSIC.bpm >= 70 && C.MUSIC.bpm <= 100, 'an easy tempo');
+  assert.ok(C.MUSIC.level > 0 && C.MUSIC.level <= 0.6, 'the fader stays under the sound effects');
+  assert.equal(C.MUSIC.bars.length, 8);
+  const natural = /^[A-G][2-6]$/;
+  Array.from(C.MUSIC.bars).forEach((bar, i) => {
+    const id = 'bar ' + (i + 1) + ' (' + bar.name + ')';
+    assert.equal(bar.keys.length, 4, id + ' has a four-note chord');
+    assert.equal(bar.tune.length, 8, id + ' has eight eighth-note slots');
+    Array.from(bar.keys).concat([bar.bass]).forEach((n) => assert.match(n, natural, id + ': ' + n + ' is a white key in range'));
+    const chord = new Set(Array.from(bar.keys, (n) => n[0]));
+    assert.ok(chord.has(bar.bass[0]), id + ': the bass plays a chord note');
+    Array.from(bar.tune).filter(Boolean).forEach((n) => {
+      assert.match(n, natural, id + ': ' + n + ' is a white key in range');
+      assert.ok(chord.has(n[0]), id + ': tune note ' + n + ' belongs to the chord');
+    });
+    assert.ok(Array.from(bar.tune).filter(Boolean).length <= 6, id + ' leaves room to breathe');
+  });
+  ['keysOn', 'bassOn', 'kickOn', 'snapOn', 'shakeOn'].forEach((k) => Array.from(C.MUSIC[k]).forEach((slot) => assert.ok(Number.isInteger(slot) && slot >= 0 && slot < 8, k + ' slot ' + slot)));
+  // the scheduler asks a fake context for the right number of voices and never for a time before `when`
+  let made = 0, earliest = Infinity;
+  const param = () => ({ value: 0, setValueAtTime(v, t) { earliest = Math.min(earliest, t); }, exponentialRampToValueAtTime() {} });
+  const node = () => ({ type: '', frequency: param(), gain: param(), Q: param(), connect() {}, start(t) { made += 1; earliest = Math.min(earliest, t); }, stop() {} });
+  const ctx = { createOscillator: node, createGain: node, createBiquadFilter: node, createBufferSource: node };
+  const bus = { ctx, mix: {}, lead: {}, noise: {} };
+  C.musicStep(bus, 0, 10, false);
+  assert.equal(made, 4 + 1 + 1, 'bar 1, slot 0: four keys, a bass note and a tune note');
+  assert.ok(earliest >= 10);
+  made = 0; C.musicStep(bus, 0, 10, true);
+  assert.equal(made, 4 + 1 + 1 + 1, 'the same slot with the kick added');
+  made = 0; C.musicStep(bus, 2, 10, false);
+  assert.equal(made, 0, 'slot 2 of bar 1 is a rest without percussion');
+});
+
+test('every stop and every job has a line for its speech bubble', () => {
+  Array.from(C.CHAIN.stops).forEach((s) => assert.ok(s.says && s.says.length <= 16, s.who + ' says something short'));
+  Array.from(C.RING_STEPS).forEach((s) => assert.ok(s.says && s.says.length <= 16, s.job + ' gets a short line'));
 });
 
 test('the end card has a line for every score', () => {

@@ -91,6 +91,9 @@ clicks through with the class, built to fix one idea that did not land.
 
 A lesson is one self-contained file: the arcade's palette and fonts are embedded and it loads nothing
 from anywhere, so the same file also opens from a Schoology upload. Arrow keys and a clicker drive it.
+The sound effects and a soft background music loop are synthesised in the page (the loop's score is
+data, like the rest of the content); music and sound each have a switch in the top bar, and music's
+choice is kept under `arcade.lesson.music`.
 Its math and answer keys are held by `node --test lessons/*/*.test.js`.
 
 ## Run it locally

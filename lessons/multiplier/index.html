@@ -371,7 +371,58 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
 .endcard .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: .4rem; }
 .foot { color: var(--text3); font-size: .78rem; padding: 0 0 1rem; }
 
+/* ===== JUICE: the drifting background, idle motion, and the little things that fly around ===== */
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.top, main { position: relative; z-index: 1; }
+.floater { position: fixed; left: 0; top: 0; font: 700 1.1rem var(--font-mono); white-space: nowrap; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+.spark { position: fixed; left: 0; top: 0; width: .45rem; height: .45rem; margin: -.22rem 0 0 -.22rem; border-radius: 2px; }
+.bubble { position: fixed; left: 0; top: 0; background: var(--text); color: var(--bg); font: 800 .82rem var(--font); padding: .25rem .65rem; border-radius: .8rem; white-space: nowrap; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
+.bubble::after { content: ''; position: absolute; left: 50%; bottom: -.28rem; width: .6rem; height: .6rem; margin-left: -.3rem; background: var(--text); border-radius: 2px; transform: rotate(45deg); }
+.screen-flash { position: fixed; inset: 0; background: var(--gold); opacity: 0; pointer-events: none; z-index: 58; }
+.avatar { animation: bob 3.4s ease-in-out infinite; }
+.stop:nth-child(2n) .avatar, .friend:nth-of-type(2n) .avatar, .mate:nth-child(2n) .avatar, .actor:last-child .avatar { animation-delay: -1.7s; }
+.stop:nth-child(3n) .avatar, .mate:nth-child(3n) .avatar { animation-delay: -.9s; }
+.stop.waiting .avatar, .mate.asleep .avatar { animation-play-state: paused; }
+.friend.holder .avatar, .stop.live .avatar { animation: bob 3.4s ease-in-out infinite, glow 1.3s ease-in-out infinite; }
+.ring::before { animation: spin 70s linear infinite; }
+.ring .wave { position: absolute; left: 50%; top: 50%; width: 36%; aspect-ratio: 1; margin: -18% 0 0 -18%; border: 3px solid var(--gold); border-radius: 50%; pointer-events: none; }
+.brand .billchip { background-image: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%); background-size: 220% 100%; background-repeat: no-repeat; animation: shine 5s ease-in-out infinite; }
+.meter { --ring: var(--gold-glow); }
+.meter.blue { --ring: rgba(28,176,246,.4); } .meter.purple { --ring: rgba(206,130,255,.4); } .meter.green { --ring: var(--green-glow); }
+.meter.flash { animation: pulseRing .65s ease-out; }
+.meter .v { transform-origin: 0 50%; }
+.meters.compact .v { transform-origin: 100% 50%; }
+.verdict.stamp { transform: rotate(-5deg); animation: stamp .42s cubic-bezier(.3,1.4,.5,1) both; }
+.hands { font: 2.4rem/1 var(--emoji); }
+.stop.sending::after { border-color: var(--green); animation: arrow .45s ease-in-out 2; }
+.chart-box { position: relative; overflow: hidden; }
+.scan { position: absolute; top: 0; bottom: 0; left: -20%; width: 20%; background: linear-gradient(90deg, transparent, rgba(255,200,0,.2), transparent); pointer-events: none; }
+.takeaways.appear .take { animation: slideUp .5s ease both; }
+.takeaways.appear .take:nth-child(2) { animation-delay: .18s; } .takeaways.appear .take:nth-child(3) { animation-delay: .36s; }
+.daybar { position: relative; height: 1.5rem; margin: 0 .7rem; }
+.daybar::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--bg3); }
+.daybar .fill { position: absolute; left: 0; top: 50%; width: 0; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--gold); }
+.daybar .orb { position: absolute; left: 0; top: 50%; font: 1.15rem/1 var(--emoji); transform: translate(-50%, -50%); }
+.mate .zz { animation: zfloat 1.9s ease-in-out infinite; }
+.formulas.play > *, .mistakes.play > * { animation: slideUp .45s ease both; animation-delay: calc(var(--i, 0) * .07s); }
+.q-opts .opt { animation: slideUp .32s ease both; animation-delay: calc(var(--i, 0) * .06s); }
+.scene.active.fwd { animation: inRight .4s cubic-bezier(.2,.8,.2,1); }
+.scene.active.back { animation: inLeft .4s cubic-bezier(.2,.8,.2,1); }
+#musicBtn { position: relative; }
+#musicBtn[aria-pressed="false"] { filter: grayscale(1); opacity: .6; }
+#musicBtn[aria-pressed="false"]::after { content: ''; position: absolute; left: 20%; right: 20%; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--red); transform: rotate(-45deg); }
+
 /* ===== KEYFRAMES ===== */
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.2rem); } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 8px var(--green-glow); } 50% { box-shadow: 0 0 22px var(--green); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shine { 0%, 65% { background-position: 160% 0; } 100% { background-position: -80% 0; } }
+@keyframes pulseRing { 0% { box-shadow: 0 0 0 0 var(--ring); } 100% { box-shadow: 0 0 0 .9rem rgba(0,0,0,0); } }
+@keyframes stamp { 0% { opacity: 0; transform: scale(2.6) rotate(-16deg); } 60% { opacity: 1; transform: scale(.92) rotate(-5deg); } 100% { opacity: 1; transform: scale(1) rotate(-5deg); } }
+@keyframes arrow { 50% { transform: translateX(5px) rotate(45deg); } }
+@keyframes zfloat { 0%, 100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(-.3rem); opacity: 1; } }
+@keyframes inRight { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes inLeft { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes termIn { from { opacity: 0; transform: translateY(10px) scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes nudge { 0%, 100% { box-shadow: 0 4px 0 var(--green-dark), 0 0 0 0 var(--green-glow); } 50% { box-shadow: 0 4px 0 var(--green-dark), 0 0 0 10px rgba(88,204,2,0); } }
@@ -383,7 +434,9 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
 @media (max-width: 760px) {
   h1 { font-size: 1.45rem; }
   .brand { flex: 1 1 auto; }
-  .brand .tag { display: none; }
+  .brand .tag, .brand > .billchip { display: none; }
+  .meters.compact .v { transform-origin: 0 50%; }
+  .verdict { font-size: .8rem; position: relative; z-index: 2; }
   .steps { order: 3; flex: 1 1 100%; gap: 0; }
   .step { padding: 0; flex: 1 1 48px; border-radius: 0; margin-left: -2px; position: relative; }
   .step:first-child { margin-left: 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
@@ -432,6 +485,8 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
 </head>
 <body>
 
+<canvas id="sky" aria-hidden="true"></canvas>
+
 <div class="top wrap">
   <div class="brand"><span class="billchip" aria-hidden="true">$</span><span>Follow the $1,000</span><span class="tag">AP Macro 3.2</span></div>
   <nav class="steps" aria-label="Lesson steps">
@@ -444,6 +499,7 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
     <button class="step" type="button" data-go="check"><span class="n">6</span><span class="t">Your turn</span></button>
   </nav>
   <div class="tools">
+    <button class="icon-btn" type="button" id="musicBtn" aria-pressed="true" aria-label="Music on" title="Music">🎵</button>
     <button class="icon-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="Sound on" title="Sound">🔊</button>
     <button class="icon-btn" type="button" id="fullBtn" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
@@ -466,7 +522,8 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
       <div class="ledger" id="youLedger" hidden><span class="minus">− $30,000</span><span class="plus">+ a car</span></div>
     </div>
     <div class="trade-mid">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17M16 4l4 4-4 4M21 16H4M8 12l-4 4 4 4"/></svg>
+      <svg id="tradeArrows" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17M16 4l4 4-4 4M21 16H4M8 12l-4 4 4 4"/></svg>
+      <div class="hands" id="tradeHands" aria-hidden="true" hidden>🤝</div>
       <div class="verdict" id="tradeVerdict" hidden>Even trade</div>
     </div>
     <div class="actor">
@@ -535,6 +592,7 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
   <div class="days">
     <div class="panel day" id="day1">
       <div class="day-head"><div class="day-title">Day 1: the $20 stays in the drawer</div><div class="stash"><span class="billchip">$20</span><span>in the drawer</span></div></div>
+      <div class="daybar" aria-hidden="true"><span class="fill" id="dayFill1"></span><span class="orb" id="dayOrb1">☀️</span></div>
       <div class="crew" id="crew1"></div>
       <div class="meters two compact">
         <div class="meter blue"><div class="k">Money at the end</div><div class="v">$20</div><div class="s">same as the morning</div></div>
@@ -544,6 +602,7 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
     </div>
     <div class="panel day" id="day2">
       <div class="day-head"><div class="day-title">Day 2: the $20 gets spent</div><div class="stash"><span class="billchip">$20</span><span>in play</span></div></div>
+      <div class="daybar" aria-hidden="true"><span class="fill" id="dayFill2"></span><span class="orb" id="dayOrb2">☀️</span></div>
       <div class="crew" id="crew2"></div>
       <div class="meters two compact">
         <div class="meter blue"><div class="k">Money at the end</div><div class="v">$20</div><div class="s">same as the morning</div></div>
@@ -756,11 +815,11 @@ const RING = [
 const RING_BILL = 20;
 const RING_START = 'The snow shoveler has the $20. He needs a haircut.';
 const RING_STEPS = [
-  { from: 0, to: 1, job: 'haircut', thing: '💇', line: 'The shoveler pays $20 for a haircut. The barber just earned $20.' },
-  { from: 1, to: 2, job: 'car wash', thing: '🚗', line: 'The barber spends that same $20 on a car wash. The car washer just earned $20.' },
-  { from: 2, to: 3, job: 'math lesson', thing: '📚', line: 'The car washer spends it on a math lesson. The tutor just earned $20.' },
-  { from: 3, to: 4, job: 'bike tune-up', thing: '🚲', line: 'The tutor spends it on a bike tune-up. The bike fixer just earned $20.' },
-  { from: 4, to: 0, job: 'cleared driveway', thing: '🏡', line: 'The bike fixer spends it on getting his driveway cleared. The shoveler just earned $20.' }
+  { from: 0, to: 1, job: 'haircut', thing: '💇', says: 'Looking sharp!', line: 'The shoveler pays $20 for a haircut. The barber just earned $20.' },
+  { from: 1, to: 2, job: 'car wash', thing: '🚗', says: 'Squeaky clean!', line: 'The barber spends that same $20 on a car wash. The car washer just earned $20.' },
+  { from: 2, to: 3, job: 'math lesson', thing: '📚', says: 'x equals 7!', line: 'The car washer spends it on a math lesson. The tutor just earned $20.' },
+  { from: 3, to: 4, job: 'bike tune-up', thing: '🚲', says: 'Good as new!', line: 'The tutor spends it on a bike tune-up. The bike fixer just earned $20.' },
+  { from: 4, to: 0, job: 'cleared driveway', thing: '🏡', says: 'All clear!', line: 'The bike fixer spends it on getting his driveway cleared. The shoveler just earned $20.' }
 ];
 const RING_END = 'The $20 is back where it started. One bill, five jobs, $100 of income.';
 
@@ -795,12 +854,12 @@ const CHAIN = {
   amount: 1000, mpc: 0.8, named: 6, shown: 30,
   source: { icon: '🏛️', who: 'Government' },
   stops: [
-    { icon: '👷', who: 'Road crew', buys: 'a new couch' },
-    { icon: '🛋️', who: 'Furniture store', buys: 'pizza for a family party' },
-    { icon: '🍕', who: 'Pizza shop', buys: 'fixing its delivery car' },
-    { icon: '🔧', who: 'Mechanic', buys: 'sneakers for his kids' },
-    { icon: '👟', who: 'Sneaker store', buys: 'a guitar' },
-    { icon: '🎸', who: 'Music shop', buys: '' }
+    { icon: '👷', who: 'Road crew', buys: 'a new couch', says: 'Payday!' },
+    { icon: '🛋️', who: 'Furniture store', buys: 'pizza for a family party', says: 'Sold a couch!' },
+    { icon: '🍕', who: 'Pizza shop', buys: 'fixing its delivery car', says: 'Big order!' },
+    { icon: '🔧', who: 'Mechanic', buys: 'sneakers for his kids', says: 'All fixed!' },
+    { icon: '👟', who: 'Sneaker store', buys: 'a guitar', says: 'Fresh kicks!' },
+    { icon: '🎸', who: 'Music shop', buys: '', says: 'Rock on!' }
   ],
   guess: { options: ['$1,000', '$1,800', '$5,000', 'It never stops'], answer: 2 },
   fast: 'Stops 7, 8, 9 and on. Every paycheck is 80% of the one before it.',
@@ -873,6 +932,81 @@ const CHECK = [
   { ced: '3.2', skill: 3, stem: 'Assume the marginal propensity to consume is 0.75. If the government increases spending by $10 billion and increases taxes by $10 billion, real GDP will', options: ['not change', 'increase by at most $10 billion', 'increase by at most $30 billion', 'increase by at most $40 billion'], values: [0, 10, 30, 40], answer: 1, calc: function () { return 10 * spendingMultiplier(0.75) + 10 * taxMultiplier(0.75); }, why: 'The spending adds 4 × $10 billion = $40 billion and the tax increase subtracts 3 × $10 billion = $30 billion, so real GDP increases by at most $10 billion: the balanced budget multiplier is 1.' }
 ];
 
+/* The background music, written out as data: eight bars in C major at 88 beats a minute. One row
+   per bar gives the chord the keys play, the bass note, and eight eighth-note slots for the tune
+   (null is a rest). Every tune note is a note of its bar's chord and nothing is random, so it is
+   the same gentle loop every time. `level` is the music's fader, set well under the sound effects. */
+const MUSIC = {
+  bpm: 88, swing: 0.1, level: 0.5,
+  keysOn: [0, 3], bassOn: [0, 5], kickOn: [0, 4], snapOn: [2, 6], shakeOn: [1, 3, 5, 7],
+  bars: [
+    { name: 'Cmaj7', keys: ['C4', 'E4', 'G4', 'B4'], bass: 'C3', tune: ['E5', 'G5', null, 'C6', null, 'G5', 'E5', null] },
+    { name: 'Am7', keys: ['A3', 'C4', 'E4', 'G4'], bass: 'A2', tune: ['C5', 'E5', null, 'A5', null, 'E5', 'C5', null] },
+    { name: 'Fmaj7', keys: ['F3', 'A3', 'C4', 'E4'], bass: 'F2', tune: ['A4', 'C5', null, 'E5', null, 'C5', 'A4', null] },
+    { name: 'G6', keys: ['G3', 'B3', 'D4', 'E4'], bass: 'G2', tune: ['B4', 'D5', null, 'G5', null, 'E5', 'D5', null] },
+    { name: 'Em7', keys: ['E4', 'G4', 'B4', 'D5'], bass: 'E3', tune: ['G5', 'B5', null, 'E5', null, 'G5', 'D5', null] },
+    { name: 'Am7', keys: ['A3', 'C4', 'E4', 'G4'], bass: 'A2', tune: ['A5', 'G5', null, 'E5', null, 'C5', 'E5', null] },
+    { name: 'Dm7', keys: ['D4', 'F4', 'A4', 'C5'], bass: 'D3', tune: ['F5', 'A5', null, 'D5', null, 'F5', 'A4', null] },
+    { name: 'G7sus', keys: ['G3', 'C4', 'D4', 'F4'], bass: 'G2', tune: ['G5', 'D5', null, 'C5', null, 'D5', 'G4', null] }
+  ]
+};
+/** 'A4' -> 440. Naturals only: the score has no sharps or flats. */
+function noteHz(name) {
+  var semis = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[name.charAt(0)];
+  return 440 * Math.pow(2, (semis + (Number(name.slice(1)) - 4) * 12) / 12);
+}
+/** Seconds in one eighth note. */
+function musicStepSeconds() { return 60 / MUSIC.bpm / 2; }
+/** The music's mixing desk on any AudioContext, live or offline: a soft lowpass over everything,
+ *  an echo on the tune, one fader on the way out, and a fixed scrap of noise for the percussion. */
+function musicBus(ctx, dest) {
+  var out = ctx.createGain(), mix = ctx.createBiquadFilter(), lead = ctx.createGain(), echo = ctx.createDelay(1), back = ctx.createGain(), wet = ctx.createGain();
+  out.gain.value = MUSIC.level;
+  mix.type = 'lowpass'; mix.frequency.value = 3200; mix.Q.value = 0.3;
+  echo.delayTime.value = musicStepSeconds() * 1.5; back.gain.value = 0.28; wet.gain.value = 0.3;
+  mix.connect(out); out.connect(dest);
+  lead.connect(mix); lead.connect(echo); echo.connect(back); back.connect(echo); echo.connect(wet); wet.connect(mix);
+  var noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.25), ctx.sampleRate), data = noise.getChannelData(0), seed = 7;
+  for (var i = 0; i < data.length; i += 1) { seed = (seed * 16807) % 2147483647; data[i] = seed / 1073741823.5 - 1; }
+  return { ctx: ctx, mix: mix, lead: lead, out: out, noise: noise };
+}
+/** One pitched note: quick attack, a fall to `tail` of its peak, then out. */
+function musicNote(bus, dest, hz, when, len, peak, type, tail) {
+  var osc = bus.ctx.createOscillator(), g = bus.ctx.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(hz, when);
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(peak, when + 0.012);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * tail), when + len * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+  osc.connect(g); g.connect(dest); osc.start(when); osc.stop(when + len + 0.05);
+}
+/** One tick of filtered noise: the snap and the shaker. */
+function musicTick(bus, when, len, peak, kind, hz) {
+  var src = bus.ctx.createBufferSource(), f = bus.ctx.createBiquadFilter(), g = bus.ctx.createGain();
+  src.buffer = bus.noise; f.type = kind; f.frequency.value = hz; f.Q.value = 0.8;
+  g.gain.setValueAtTime(peak, when); g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+  src.connect(f); f.connect(g); g.connect(bus.mix); src.start(when); src.stop(when + len + 0.02);
+}
+/** Schedule one eighth-note slot of the loop at time `when`. `drive` adds the light percussion. */
+function musicStep(bus, step, when, drive) {
+  var slot = step % 8, bar = MUSIC.bars[Math.floor(step / 8) % MUSIC.bars.length], beat = musicStepSeconds() * 2;
+  if (slot % 2 === 1) when += musicStepSeconds() * MUSIC.swing;
+  if (MUSIC.keysOn.indexOf(slot) >= 0) {
+    bar.keys.forEach(function (n, i) { musicNote(bus, bus.mix, noteHz(n), when + i * 0.012, slot === 0 ? beat * 1.6 : beat * 2.2, slot === 0 ? 0.05 : 0.036, 'triangle', 0.35); });
+  }
+  if (MUSIC.bassOn.indexOf(slot) >= 0) musicNote(bus, bus.mix, noteHz(bar.bass), when, slot === 0 ? beat * 1.5 : beat * 0.9, slot === 0 ? 0.11 : 0.075, 'triangle', 0.5);
+  if (bar.tune[slot]) musicNote(bus, bus.lead, noteHz(bar.tune[slot]), when, beat * 0.9, 0.06, 'sine', 0.12);
+  if (!drive) return;
+  if (MUSIC.kickOn.indexOf(slot) >= 0) {
+    var osc = bus.ctx.createOscillator(), g = bus.ctx.createGain();
+    osc.frequency.setValueAtTime(130, when); osc.frequency.exponentialRampToValueAtTime(48, when + 0.12);
+    g.gain.setValueAtTime(0.16, when); g.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
+    osc.connect(g); g.connect(bus.mix); osc.start(when); osc.stop(when + 0.2);
+  }
+  if (MUSIC.snapOn.indexOf(slot) >= 0) musicTick(bus, when, 0.07, 0.05, 'bandpass', 2200);
+  if (MUSIC.shakeOn.indexOf(slot) >= 0) musicTick(bus, when, 0.035, 0.02, 'highpass', 7000);
+}
+
 /** How the end card reads a score out of CHECK.length. */
 function endMessage(right, total) {
   if (right === total) return 'Perfect. That is exam ready.';
@@ -884,7 +1018,7 @@ function endMessage(right, total) {
 
 <script>
 /* ================================================================================
-   THE PAGE. Sound, motion, and the six scenes. Reads the block above for everything
+   THE PAGE. Sound, music, motion, and the scenes. Reads the block above for everything
    it says; holds no content of its own.
    ================================================================================ */
 (function () {
@@ -902,7 +1036,7 @@ function endMessage(right, total) {
 
   /* ===== SOUND: one AudioContext, opened by the first tap; every cue synthesised ===== */
   const Sound = (function () {
-    let ctx = null, master = null;
+    let ctx = null, master = null, whenRunning = null;
     let muted = store.get('arcade.muted', false) === true;
     function unlock() {
       if (!ctx) {
@@ -912,7 +1046,10 @@ function endMessage(right, total) {
           ctx = new Ctor(); master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
         } catch (e) { ctx = null; master = null; return; }
       }
-      try { if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) { /* still locked */ }
+      try {
+        if (ctx.state === 'running') { if (whenRunning) whenRunning(); }
+        else { const p = ctx.resume(); if (p && p.then) p.then(function () { if (whenRunning) whenRunning(); }, function () {}); }
+      } catch (e) { /* still locked */ }
     }
     function tone(freq, start, dur, o) {
       o = o || {};
@@ -932,7 +1069,10 @@ function endMessage(right, total) {
       tick(t) { tone(1000, t, 0.03, { gain: 0.05 }); },
       correct(t) { [523, 659, 784].forEach((f, i) => tone(f, t + i * 0.07, 0.09, { type: 'triangle', gain: 0.1 })); },
       wrong(t) { tone(150, t, 0.22, { type: 'triangle', gain: 0.11, end: 110 }); },
-      win(t) { [523, 659, 784].forEach((f, i) => tone(f, t + i * 0.11, 0.1, { type: 'triangle', gain: 0.1 })); tone(1047, t + 0.33, 0.4, { type: 'triangle', gain: 0.12 }); }
+      win(t) { [523, 659, 784].forEach((f, i) => tone(f, t + i * 0.11, 0.1, { type: 'triangle', gain: 0.1 })); tone(1047, t + 0.33, 0.4, { type: 'triangle', gain: 0.12 }); },
+      whoosh(t) { tone(320, t, 0.18, { end: 900, gain: 0.035 }); },
+      sparkle(t) { [1568, 2093, 2637].forEach((f, i) => tone(f, t + i * 0.05, 0.08, { gain: 0.05 })); },
+      stamp(t) { tone(190, t, 0.13, { type: 'triangle', end: 85, gain: 0.12 }); }
     };
     function play(name) {
       if (muted) return;
@@ -944,9 +1084,58 @@ function endMessage(right, total) {
     return {
       play,
       isMuted() { return muted; },
-      toggle() { muted = !muted; store.set('arcade.muted', muted); return muted; }
+      toggle() { muted = !muted; store.set('arcade.muted', muted); return muted; },
+      audio() { return ctx && master ? { ctx: ctx, master: master } : null; },
+      onRunning(fn) { whenRunning = fn; }
     };
   }());
+
+  /* ===== MUSIC: the loop in MUSIC, scheduled a quarter second ahead on the same AudioContext.
+     It has its own switch, it stops with the sound switch, and it rests while the tab is hidden. ===== */
+  const Music = (function () {
+    let on = store.get('arcade.lesson.music', true) !== false;
+    let bus = null, timer = null, step = 0, nextAt = 0, drive = false;
+    function audible() { return on && !Sound.isMuted() && !document.hidden; }
+    function pump() {
+      const a = Sound.audio();
+      if (!a || !bus || a.ctx.state !== 'running') return;
+      while (nextAt < a.ctx.currentTime + 0.25) {
+        try { musicStep(bus, step, nextAt, drive); } catch (e) { /* drop a beat, keep the lesson */ }
+        step += 1; nextAt += musicStepSeconds();
+      }
+    }
+    function start() {
+      const a = Sound.audio();
+      if (timer || !a || a.ctx.state !== 'running') return;
+      try {
+        if (!bus) bus = musicBus(a.ctx, a.master);
+        const now = a.ctx.currentTime;
+        bus.out.gain.cancelScheduledValues(now); bus.out.gain.setValueAtTime(0.0001, now); bus.out.gain.exponentialRampToValueAtTime(MUSIC.level, now + 1.2);
+        nextAt = now + 0.08;
+        timer = setInterval(pump, 60);
+        pump();
+      } catch (e) { timer = null; }
+    }
+    function stop() {
+      if (!timer) return;
+      clearInterval(timer); timer = null;
+      step = Math.floor(step / 8) * 8;   /* come back in at the top of the bar */
+      try {
+        const now = bus.ctx.currentTime;
+        bus.out.gain.cancelScheduledValues(now); bus.out.gain.setValueAtTime(Math.max(0.0001, bus.out.gain.value), now); bus.out.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+      } catch (e) { /* already quiet */ }
+    }
+    function sync() { if (audible()) start(); else stop(); }
+    document.addEventListener('visibilitychange', sync);
+    return {
+      isOn() { return on; },
+      isPlaying() { return !!timer; },
+      toggle() { on = !on; store.set('arcade.lesson.music', on); sync(); return on; },
+      setDrive(v) { drive = !!v; },
+      sync
+    };
+  }());
+  Sound.onRunning(function () { Music.sync(); });
 
   /* ===== MOTION ===== */
   const fxLayer = $('#fx');
@@ -1038,6 +1227,120 @@ function endMessage(right, total) {
     if (r.top < 100 || r.bottom > window.innerHeight - 96) node.scrollIntoView({ block: 'center', behavior: 'auto' });
   }
   function bill(text, cls) { return el('span', 'billchip' + (cls ? ' ' + cls : ''), text); }
+  const canMove = () => !reduced() && typeof document.body.animate === 'function';
+  const gone = (anim, node) => anim.finished.then(() => node.remove(), () => node.remove());
+  /** "+$800" drifting off a number. It rises, unless the number sits at the very top of the screen. */
+  function floatText(node, text, color) {
+    if (!canMove() || !node) return;
+    let r = node.getBoundingClientRect();
+    try { const range = document.createRange(); range.selectNodeContents(node); const tr = range.getBoundingClientRect(); if (tr.width > 0) r = tr; } catch (e) { /* the box will do */ }
+    const up = r.top > 90, n = el('span', 'floater', text);
+    n.style.color = 'var(' + color + ')'; n.style.left = (r.left + r.width / 2) + 'px'; n.style.top = (up ? r.top : r.bottom) + 'px';
+    fxLayer.appendChild(n);
+    const far = up ? '-2.6rem' : '1.6rem', near = up ? '-.6rem' : '.3rem', base = up ? '-100%' : '0%';
+    gone(n.animate([
+      { transform: 'translate(-50%, ' + base + ') scale(.7)', opacity: 0 },
+      { transform: 'translate(-50%, calc(' + base + ' + ' + near + ')) scale(1.12)', opacity: 1, offset: 0.2 },
+      { transform: 'translate(-50%, calc(' + base + ' + ' + far + ')) scale(1)', opacity: 0 }
+    ], { duration: 1150, easing: 'ease-out' }), n);
+  }
+  /** A ring of sparks from the middle of an element, or from a point. */
+  function burst(target, opts) {
+    if (!canMove() || !target) return;
+    const o = Object.assign({ n: 12, colors: ['--gold', '--green'], reach: 70 }, opts || {});
+    const c = target.getBoundingClientRect ? centerOf(target) : target;
+    for (let i = 0; i < o.n; i += 1) {
+      const sp = el('span', 'spark');
+      sp.style.background = 'var(' + o.colors[i % o.colors.length] + ')';
+      fxLayer.appendChild(sp);
+      const ang = (i / o.n) * 6.2832 + Math.random() * 0.5, d = o.reach * (0.5 + Math.random() * 0.7);
+      gone(sp.animate([
+        { transform: 'translate(' + c.x + 'px,' + c.y + 'px) scale(1)', opacity: 1 },
+        { transform: 'translate(' + (c.x + Math.cos(ang) * d) + 'px,' + (c.y + Math.sin(ang) * d + 14) + 'px) scale(.2) rotate(' + Math.random() * 360 + 'deg)', opacity: 0 }
+      ], { duration: 520 + Math.random() * 260, easing: 'cubic-bezier(.1,.7,.3,1)' }), sp);
+    }
+  }
+  /** A speech bubble over someone's head for a second and a half. */
+  function say(node, text, ms) {
+    if (!canMove() || !node || !text) return;
+    const r = node.getBoundingClientRect(), b = el('span', 'bubble', text);
+    fxLayer.appendChild(b);
+    const half = b.offsetWidth / 2;
+    b.style.left = Math.max(half + 6, Math.min(window.innerWidth - half - 6, r.left + r.width / 2)) + 'px';
+    b.style.top = Math.max(b.offsetHeight + 8, r.top - 6) + 'px';
+    gone(b.animate([
+      { transform: 'translate(-50%, -80%) scale(.2)', opacity: 0 },
+      { transform: 'translate(-50%, -100%) scale(1.1)', opacity: 1, offset: 0.12 },
+      { transform: 'translate(-50%, -100%) scale(1)', opacity: 1, offset: 0.2 },
+      { transform: 'translate(-50%, -100%) scale(1)', opacity: 1, offset: 0.85 },
+      { transform: 'translate(-50%, -135%) scale(.9)', opacity: 0 }
+    ], { duration: ms || 1500, easing: 'ease-out' }), b);
+  }
+  /** Bills falling the height of the screen. */
+  function rain(text, n) {
+    if (!canMove()) return;
+    for (let i = 0; i < n; i += 1) {
+      const d = el('span', 'fx-emoji', text);
+      fxLayer.appendChild(d);
+      const x = Math.random() * window.innerWidth, drift = (Math.random() - 0.5) * 140;
+      gone(d.animate([
+        { transform: 'translate(' + x + 'px,-40px) rotate(0deg)' },
+        { transform: 'translate(' + (x + drift) + 'px,' + (window.innerHeight + 60) + 'px) rotate(' + (Math.random() - 0.5) * 540 + 'deg)' }
+      ], { duration: 1500 + Math.random() * 1300, delay: Math.random() * 700, easing: 'cubic-bezier(.3,.2,.7,1)', fill: 'both' }), d);
+    }
+  }
+  /** Restart a one-shot CSS animation class on a node. */
+  function flash(node, cls) { if (!node) return; const c = cls || 'flash'; node.classList.remove(c); void node.offsetWidth; node.classList.add(c); }
+  function screenFlash() {
+    if (!canMove()) return;
+    const f = el('div', 'screen-flash');
+    document.body.appendChild(f);
+    gone(f.animate([{ opacity: 0 }, { opacity: 0.2, offset: 0.2 }, { opacity: 0 }], { duration: 500 }), f);
+  }
+  function jolt() {
+    const m = $('main');
+    if (!canMove() || !m) return;
+    try { m.animate([0, -5, 5, -3, 3, 0].map((y) => ({ transform: 'translateY(' + y + 'px)' })), { duration: 320, easing: 'ease-out' }); } catch (e) { /* stays level */ }
+  }
+
+  /* ===== AMBIENCE: a few faint dollar signs and coins drifting up behind everything ===== */
+  (function ambience() {
+    const canvas = $('#sky'), g = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    if (!g || reduced()) return;
+    const colors = tokens().slice(0, 4);
+    if (!colors.length) return;
+    let w = 0, h = 0, bits = [], last = 0;
+    function make(anywhere) {
+      return { x: Math.random() * w, y: anywhere ? Math.random() * h : h + 30, s: 14 + Math.random() * 26, v: 6 + Math.random() * 14, sway: Math.random() * 6.28, a: 0.035 + Math.random() * 0.045, c: colors[Math.floor(Math.random() * colors.length)], coin: Math.random() < 0.35 };
+    }
+    function size() {
+      const r = Math.min(2, window.devicePixelRatio || 1);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * r); canvas.height = Math.round(h * r);
+      g.setTransform(r, 0, 0, r, 0, 0);
+      bits = [];
+      for (let i = 0, n = Math.round(Math.min(26, 10 + w / 90)); i < n; i += 1) bits.push(make(true));
+    }
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (document.hidden || t - last < 33) return;
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      g.clearRect(0, 0, w, h);
+      for (let i = 0; i < bits.length; i += 1) {
+        const b = bits[i];
+        b.y -= b.v * dt; b.sway += dt * 0.6;
+        if (b.y < -40) { bits[i] = make(false); continue; }
+        g.save(); g.globalAlpha = b.a; g.translate(b.x + Math.sin(b.sway) * 12, b.y); g.rotate(Math.sin(b.sway * 0.7) * 0.35);
+        if (b.coin) { g.strokeStyle = b.c; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, b.s * 0.4, 0, 6.2832); g.stroke(); }
+        else { g.fillStyle = b.c; g.font = '700 ' + b.s + 'px "JetBrains Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', 0, 0); }
+        g.restore();
+      }
+    }
+    size();
+    window.addEventListener('resize', size);
+    requestAnimationFrame(frame);
+  }());
 
   /* ===== NAVIGATION ===== */
   const ORDER = ['trade', 'twenty', 'gain', 'chain', 'lab', 'math', 'check'];
@@ -1048,8 +1351,11 @@ function endMessage(right, total) {
     if (busy) return;
     if (ORDER.indexOf(id) < 0) id = ORDER[0];
     if (id === current) return;
+    const dir = current === null ? '' : (ORDER.indexOf(id) > ORDER.indexOf(current) ? 'fwd' : 'back');
     current = id;
-    $$('.scene').forEach((s) => s.classList.toggle('active', s.dataset.scene === id));
+    $$('.scene').forEach((s) => { s.classList.remove('fwd', 'back'); s.classList.toggle('active', s.dataset.scene === id); if (dir && s.dataset.scene === id) s.classList.add(dir); });
+    if (dir) Sound.play('whoosh');
+    Music.setDrive(id === 'chain' || id === 'check');
     $$('.step').forEach((b) => {
       if (b.dataset.go === id) { b.setAttribute('aria-current', 'step'); b.classList.add('seen'); } else b.removeAttribute('aria-current');
     });
@@ -1078,8 +1384,17 @@ function endMessage(right, total) {
   /* ===== TOOLS ===== */
   const soundBtn = $('#soundBtn');
   function paintSound() { const m = Sound.isMuted(); soundBtn.textContent = m ? '🔇' : '🔊'; soundBtn.setAttribute('aria-pressed', String(!m)); soundBtn.setAttribute('aria-label', m ? 'Sound off' : 'Sound on'); }
-  soundBtn.addEventListener('click', () => { Sound.toggle(); paintSound(); Sound.play('coin'); });
+  soundBtn.addEventListener('click', () => { Sound.toggle(); paintSound(); Sound.play('coin'); Music.sync(); });
   paintSound();
+  const musicBtn = $('#musicBtn');
+  function paintMusic() { const on = Music.isOn(); musicBtn.setAttribute('aria-pressed', String(on)); musicBtn.setAttribute('aria-label', on ? 'Music on' : 'Music off'); }
+  musicBtn.addEventListener('click', () => { Music.toggle(); paintMusic(); Sound.play('tick'); });
+  paintMusic();
+  /* every press of a scene's big button throws a few sparks from where it was pressed */
+  document.addEventListener('click', (ev) => {
+    const b = ev.target && ev.target.closest ? ev.target.closest('[data-primary]') : null;
+    if (b) burst(ev.clientX || ev.clientY ? { x: ev.clientX, y: ev.clientY } : b, { n: 8, reach: 50 });
+  });
   const fullBtn = $('#fullBtn');
   if (document.documentElement.requestFullscreen && document.fullscreenEnabled) {
     fullBtn.hidden = false;
@@ -1099,7 +1414,8 @@ function endMessage(right, total) {
     tradeDone = false;
     youHold.replaceChildren(bill(money(TRADE.price), 'big'));
     dealerHold.replaceChildren(carNode());
-    ['#youLedger', '#dealerLedger', '#tradeVerdict', '#tradeReveal'].forEach((s) => { $(s).hidden = true; });
+    ['#youLedger', '#dealerLedger', '#tradeVerdict', '#tradeReveal', '#tradeHands'].forEach((s) => { $(s).hidden = true; });
+    $('#tradeArrows').style.display = ''; $('#tradeVerdict').classList.remove('stamp');
     $('#tradeSub').textContent = 'count it before and after';
     tradeBtn.textContent = 'Make the trade';
   }
@@ -1117,10 +1433,15 @@ function endMessage(right, total) {
     youHold.replaceChildren(carNode());
     dealerHold.replaceChildren(bill(money(TRADE.price), 'big'));
     pop(youHold); pop(dealerHold); Sound.play('pop');
+    burst(youHold, { colors: ['--blue', '--text'] }); burst(dealerHold);
     await wait(350);
-    appear($('#youLedger')); appear($('#dealerLedger')); appear($('#tradeVerdict'));
+    $('#tradeArrows').style.display = 'none'; $('#tradeHands').hidden = false; pop($('#tradeHands'));
+    appear($('#youLedger')); appear($('#dealerLedger'));
+    await wait(350);
+    $('#tradeVerdict').hidden = false; flash($('#tradeVerdict'), 'stamp'); Sound.play('stamp');
     $('#tradeSub').textContent = 'still $30,000';
-    pop($('.trade-under .meter .v'));
+    const tradeV = $('.trade-under .meter .v');
+    pop(tradeV); flash(tradeV.parentNode); floatText(tradeV, '+$0 new money', '--blue');
     await wait(500);
     appear($('#tradeReveal'));
     tradeDone = true;
@@ -1154,6 +1475,13 @@ function endMessage(right, total) {
     $('#ringReveal').hidden = true; ringNarr.hidden = false; ringJobs.hidden = false;
     ringBtn.textContent = 'Spend the $20';
   }
+  /** A gold ripple out from the middle of the ring each time the total grows. */
+  function ringWave() {
+    if (!canMove()) return;
+    const w = el('span', 'wave');
+    ring.appendChild(w);
+    gone(w.animate([{ transform: 'scale(.5)', opacity: 0.7 }, { transform: 'scale(2.3)', opacity: 0 }], { duration: 700, easing: 'ease-out' }), w);
+  }
   ringBtn.addEventListener('click', async () => {
     if (busy) return;
     if (ringI >= RING_STEPS.length) { next(); return; }
@@ -1166,16 +1494,18 @@ function endMessage(right, total) {
     B.pocket.replaceChildren(bill(money(RING_BILL)));
     B.node.classList.add('holder', 'paid');
     pop(B.avatar); Sound.play('pop');
+    burst(B.pocket, { n: 8, reach: 46 }); say(B.pocket, st.says, 1300);
     /* the job goes back the other way: that is the "stuff" the $20 bought */
     await fly(B.avatar, A.avatar, { count: 1, kind: 'emoji', text: RING[st.to].icon, dur: 650 });
     countTo(ringWork, (ringI + 1) * RING_BILL, { dur: 400 });
-    pop(ringWork);
+    pop(ringWork); floatText(ringWork, '+' + money(RING_BILL), '--gold'); ringWave();
     ringJobs.children[ringI].classList.add('done');
     ringI += 1;
     if (ringI === RING_STEPS.length) {
       await wait(500);
       ringNarr.textContent = RING_END;
-      await wait(1400);
+      for (const f of friends) { pop(f.avatar); burst(f.avatar, { n: 6, reach: 40 }); await wait(110); }
+      await wait(900);
       /* the conclusion takes the story line's place: the ring already shows who earned what */
       ringNarr.hidden = true; ringJobs.hidden = true;
       appear($('#ringReveal')); Sound.play('win');
@@ -1202,8 +1532,20 @@ function endMessage(right, total) {
   function points(host, list) {
     host.replaceChildren.apply(host, list.map((x) => { const li = el('li'); li.appendChild(el('b', '', x.lead)); li.appendChild(document.createTextNode(' ' + x.rest)); return li; }));
   }
+  /* the strip under each day's title: a sun crossing to evening while that day plays out */
+  function dayParts(n) { return [$('#dayOrb' + n), $('#dayFill' + n)]; }
+  function dayStill(n) { dayParts(n).forEach((x) => { if (x.getAnimations) x.getAnimations().forEach((a) => a.cancel()); }); }
+  function dayClock(n, ms) {
+    const parts = dayParts(n);
+    if (!canMove()) return;
+    parts[0].animate([{ left: '0%' }, { left: '100%' }], { duration: ms, easing: 'linear', fill: 'forwards' });
+    parts[1].animate([{ width: '0%' }, { width: '100%' }], { duration: ms, easing: 'linear', fill: 'forwards' });
+  }
+  function dayOver(n) { const parts = dayParts(n); dayStill(n); parts[0].style.left = '100%'; parts[1].style.width = '100%'; parts[0].textContent = '🌙'; }
+  function dayReset(n) { const parts = dayParts(n); dayStill(n); parts[0].style.left = ''; parts[1].style.width = ''; parts[0].textContent = '☀️'; }
   function renderGain() {
     gainStep = 0;
+    dayReset(1); dayReset(2);
     crews = [buildCrew($('#crew1')), buildCrew($('#crew2'))];
     setNumber($('#made1'), 0, whole); setNumber($('#made2'), 0, whole);
     $('#made1Sub').textContent = 'nothing yet'; $('#made2Sub').textContent = 'nothing yet';
@@ -1217,21 +1559,22 @@ function endMessage(right, total) {
   async function runDrawerDay() {
     const day = $('#day1');
     if (window.innerWidth <= 760) bringIn(day);
-    day.classList.add('live');
+    day.classList.add('live'); dayClock(1, 1800);
     for (const m of crews[0]) {
       const z = el('span', 'zz', '💤'); z.setAttribute('aria-hidden', 'true');
-      m.node.appendChild(z); pop(z); Sound.play('tick');
+      m.node.appendChild(z); m.node.classList.add('asleep'); pop(z); Sound.play('tick');
       await wait(280);
     }
     await wait(300);
-    $('#made1Sub').textContent = GAIN.day1.sub; shake($('#made1')); Sound.play('save');
+    dayOver(1);
+    $('#made1Sub').textContent = GAIN.day1.sub; shake($('#made1')); flash($('#made1').parentNode); Sound.play('save');
     $('#note1').textContent = GAIN.day1.after;
     day.classList.remove('live');
   }
   async function runSpendDay() {
     const day = $('#day2'), mates = crews[1];
     if (window.innerWidth <= 760) bringIn(day);
-    day.classList.add('live');
+    day.classList.add('live'); dayClock(2, 5400);
     for (let i = 0; i < RING_STEPS.length; i += 1) {
       const st = RING_STEPS[i], buyer = mates[st.from], seller = mates[st.to];
       Sound.play('coin');
@@ -1240,11 +1583,13 @@ function endMessage(right, total) {
       /* what the $20 bought goes back to the friend who paid for it, and stays */
       await fly(seller.avatar, buyer.slot, { count: 1, kind: 'emoji', text: st.thing, dur: 460 });
       buyer.slot.textContent = st.thing; buyer.slot.classList.add('full'); buyer.thing.textContent = st.job;
-      pop(buyer.slot); Sound.play('pop');
-      countTo($('#made2'), i + 1, { dur: 200, fmt: whole });
+      pop(buyer.slot); Sound.play('pop'); burst(buyer.slot, { n: 8, reach: 44 });
+      countTo($('#made2'), i + 1, { dur: 200, fmt: whole }); floatText($('#made2'), '+1', '--gold');
     }
     await wait(350);
-    $('#made2Sub').textContent = GAIN.day2.sub; pop($('#made2')); Sound.play('win');
+    dayOver(2);
+    for (const m of mates) { pop(m.slot); await wait(80); }
+    $('#made2Sub').textContent = GAIN.day2.sub; pop($('#made2')); flash($('#made2').parentNode); Sound.play('win');
     $('#note2').textContent = GAIN.day2.after;
     day.classList.remove('live');
   }
@@ -1254,7 +1599,7 @@ function endMessage(right, total) {
     busy = true; gainBtn.disabled = true;
     if (gainStep === 0) { await runDrawerDay(); gainBtn.textContent = 'Run day 2'; }
     else if (gainStep === 1) { await runSpendDay(); gainBtn.textContent = 'What did they gain?'; }
-    else if (gainStep === 2) { appear($('#gainReveal')); Sound.play('correct'); bringIn($('#gainReveal')); gainBtn.textContent = 'What is the catch?'; }
+    else if (gainStep === 2) { appear($('#gainReveal')); Sound.play('sparkle'); bringIn($('#gainReveal')); burst($('#gainBig'), { n: 14, reach: 110 }); gainBtn.textContent = 'What is the catch?'; }
     else { appear($('#gainLimits')); Sound.play('pop'); bringIn($('#gainLimits')); gainBtn.textContent = 'Now add saving'; }
     gainStep += 1;
     gainBtn.disabled = false; busy = false;
@@ -1297,7 +1642,7 @@ function endMessage(right, total) {
       avatar.setAttribute('aria-hidden', 'true');
       nums.appendChild(earned); nums.appendChild(saved);
       node.appendChild(avatar); node.appendChild(el('div', 'who', s.who)); node.appendChild(nums);
-      return { node, avatar, earned, saved };
+      return { node, avatar, earned, saved, says: s.says };
     });
     stopsEl.replaceChildren.apply(stopsEl, stopNodes.map((s) => s.node));
     chainBars = buildChart($('#chainChart'), CHAIN.shown, CHAIN.named);
@@ -1322,29 +1667,43 @@ function endMessage(right, total) {
     if (!done) return 'Our guess: ' + mine;
     return guessPick === CHAIN.guess.answer ? 'Our guess: ' + mine + '. Nailed it.' : 'Our guess: ' + mine + '. Answer: C, ' + CHAIN.guess.options[CHAIN.guess.answer];
   }
+  /** A band of light sweeping the chart while the fast-forward fills it in. */
+  function chartScan(box, ms) {
+    if (!canMove() || !box) return;
+    const sc = el('span', 'scan');
+    box.appendChild(sc);
+    gone(sc.animate([{ left: '-20%' }, { left: '100%' }], { duration: ms, easing: 'linear' }), sc);
+  }
   async function chainStop() {
     const row = chainRows[chainI], from = stopNodes[chainI], to = stopNodes[chainI + 1];
     if (window.innerWidth <= 760) bringIn(to.node);
     chainNarr.textContent = chainLine(chainI);
     from.node.classList.remove('live'); to.node.classList.remove('waiting');
+    from.node.classList.add('sending');
     Sound.play('coin');
     await fly(from.avatar, to.avatar, { count: Math.max(3, Math.min(8, Math.round(row.income / 125))), dur: 750 });
+    from.node.classList.remove('sending');
     to.node.classList.add('live'); pop(to.avatar); Sound.play('pop');
+    burst(to.avatar, { n: 10, reach: 60 }); say(to.avatar, to.says, 1500);
     countTo(to.earned, row.income, { dur: 450 });
     paySum += row.income; countTo(chainPay, paySum); pop(chainPay);
+    floatText(chainPay, '+' + money(row.income), '--gold'); flash(chainPay.parentNode);
     setBar(chainBars[chainI], row, CHAIN.amount, { label: money(row.income) });
     pop($('#chainLock .v'));
     await wait(650);
     Sound.play('save');
     await fly(to.avatar, to.saved, { count: 3, kind: 'coin', dur: 480, stagger: 90 });
     to.saved.replaceChildren(el('span', 'pig', '🐷'), document.createTextNode(' ' + money(row.saved)));
+    pop(to.saved);
     saveSum += row.saved; countTo(chainSaved, saveSum);
+    floatText(chainSaved, '+' + money(row.saved), '--purple'); flash(chainSaved.parentNode);
     chainI += 1;
   }
   async function chainFast() {
     chainNarr.textContent = CHAIN.fast;
     stopNodes[CHAIN.named].node.classList.remove('live');
     if (window.innerWidth <= 760) bringIn($('#chainChart'));
+    chartScan($('#chainChart').parentNode, (CHAIN.shown - CHAIN.named) * 75 + 300);
     for (let i = CHAIN.named; i < CHAIN.shown; i += 1) {
       const row = chainRows[i];
       setBar(chainBars[i], row, CHAIN.amount);
@@ -1357,10 +1716,13 @@ function endMessage(right, total) {
     countTo(chainPay, chainEnd.income, { dur: 700 }); countTo(chainSaved, chainEnd.saved, { dur: 700 });
     await wait(750);
     pop(chainPay); pop(chainSaved);
+    flash(chainPay.parentNode); flash(chainSaved.parentNode);
+    burst(chainPay, { n: 18, reach: 120 }); burst(chainSaved, { n: 12, reach: 90, colors: ['--purple', '--text'] });
+    screenFlash(); jolt();
     chainNarr.textContent = CHAIN.end;
     guessChip.textContent = guessText(true); guessChip.hidden = false;
     appear($('#chainTakes'));
-    Sound.play('win'); confetti();
+    Sound.play('win'); confetti(); rain('💵', 26);
     bringIn($('#chainTakes'));
   }
   chainBtn.addEventListener('click', async () => {
@@ -1408,10 +1770,11 @@ function endMessage(right, total) {
     $('#labNote').textContent = labNote(mpc, labMode);
     $('#modeSpend').setAttribute('aria-pressed', String(labMode === 'spend'));
     $('#modeTax').setAttribute('aria-pressed', String(labMode === 'tax'));
-    if (!quiet) Sound.play('tick');
+    if (!quiet) { Sound.play('tick'); pop($('#labEq')); flash($('#labTotal').parentNode); }
   }
   function renderLab() {
     labBars = buildChart($('#labChart'), LAB.bars, 0);
+    labBars.forEach((b, i) => { b.col.style.transitionDelay = (i * 14) + 'ms'; });   /* the bars answer the slider in a wave */
     $('#presets').replaceChildren.apply($('#presets'), LAB.presets.map((p) => {
       const b = el('button', '', p + '¢'); b.type = 'button';
       b.setAttribute('aria-label', 'Spend ' + p + ' cents of each dollar');
@@ -1423,8 +1786,8 @@ function endMessage(right, total) {
     paintLab(true);
   }
   range.addEventListener('input', () => paintLab());
-  $('#modeSpend').addEventListener('click', () => { labMode = 'spend'; paintLab(); });
-  $('#modeTax').addEventListener('click', () => { labMode = 'tax'; paintLab(); });
+  $('#modeSpend').addEventListener('click', () => { labMode = 'spend'; paintLab(); burst(labBars[0].b, { n: 10 }); });
+  $('#modeTax').addEventListener('click', () => { labMode = 'tax'; paintLab(); burst(labBars[0].b, { n: 10, colors: ['--text3', '--purple'] }); });
   $('#labBtn').addEventListener('click', next);
 
   /* ===== 5. THE MATH ===== */
@@ -1436,8 +1799,9 @@ function endMessage(right, total) {
     parts.push(el('span', 'op', '+')); parts.push(el('span', 'op', '…')); parts.push(el('span', 'op', '=')); parts.push(el('span', 'sum', money(chainEnd.income)));
     parts.forEach((p, i) => p.style.setProperty('--i', i));
     terms.replaceChildren.apply(terms, parts);
-    $('#formulas').replaceChildren.apply($('#formulas'), FORMULAS.map((f) => {
+    $('#formulas').replaceChildren.apply($('#formulas'), FORMULAS.map((f, i) => {
       const c = el('div', 'panel formula');
+      c.style.setProperty('--i', i);
       c.appendChild(el('div', 'name', f.name)); c.appendChild(el('div', 'f', f.f)); c.appendChild(el('div', 'plain', f.plain)); c.appendChild(el('div', 'eg', f.eg));
       return c;
     }));
@@ -1450,13 +1814,13 @@ function endMessage(right, total) {
         if (shownSteps >= x.steps.length) return;
         const li = el('li', shownSteps === x.steps.length - 1 ? 'last appear' : 'appear', x.steps[shownSteps]);
         ol.appendChild(li); shownSteps += 1;
-        if (shownSteps === x.steps.length) { btn.disabled = true; btn.textContent = 'Solved'; Sound.play('correct'); } else Sound.play('tick');
+        if (shownSteps === x.steps.length) { btn.disabled = true; btn.textContent = 'Solved'; Sound.play('correct'); burst(li, { n: 12, reach: 80 }); } else Sound.play('tick');
       });
       return c;
     }));
-    $('#mistakes').replaceChildren.apply($('#mistakes'), MISTAKES.map((m) => { const li = el('li'); li.appendChild(el('b', '', m.title)); li.appendChild(document.createTextNode(m.fix)); return li; }));
+    $('#mistakes').replaceChildren.apply($('#mistakes'), MISTAKES.map((m, i) => { const li = el('li'); li.style.setProperty('--i', i); li.appendChild(el('b', '', m.title)); li.appendChild(document.createTextNode(m.fix)); return li; }));
   }
-  enter.math = function () { const t = $('#terms'); t.classList.remove('play'); void t.offsetWidth; t.classList.add('play'); };
+  enter.math = function () { ['#terms', '#formulas', '#mistakes'].forEach((s) => flash($(s), 'play')); };
   $('#mathBtn').addEventListener('click', next);
 
   /* ===== 6. YOUR TURN ===== */
@@ -1487,7 +1851,7 @@ function endMessage(right, total) {
     $('#qStem').textContent = q.stem;
     qWhy.hidden = true; qNext.hidden = true;
     qOpts.replaceChildren.apply(qOpts, q.options.map((text, i) => {
-      const b = el('button', 'opt'); b.type = 'button';
+      const b = el('button', 'opt'); b.type = 'button'; b.style.setProperty('--i', i);
       b.appendChild(el('span', 'l', 'ABCD'[i])); b.appendChild(el('span', '', text));
       b.addEventListener('click', () => answer(i));
       return b;
@@ -1500,7 +1864,7 @@ function endMessage(right, total) {
     const q = CHECK[qI], ok = i === q.answer, btns = $$('.opt', qOpts);
     btns.forEach((b) => { b.disabled = true; });
     btns[q.answer].classList.add('right');
-    if (ok) { qRight += 1; Sound.play('correct'); pop(btns[i]); } else { btns[i].classList.add('wrong'); Sound.play('wrong'); shake(btns[i]); }
+    if (ok) { qRight += 1; Sound.play('correct'); pop(btns[i]); burst(btns[i], { n: 14, reach: 90 }); } else { btns[i].classList.add('wrong'); Sound.play('wrong'); shake(btns[i]); }
     qMarks[qI] = ok;
     qWhy.className = 'q-why' + (ok ? '' : ' miss');
     qWhy.replaceChildren(el('b', '', ok ? 'Correct. ' : 'Not quite. '), document.createTextNode(q.why));
@@ -1524,10 +1888,12 @@ function endMessage(right, total) {
     if (!qAnswered) return;
     if (qI < CHECK.length - 1) { qI += 1; showQuestion(); window.scrollTo(0, 0); return; }
     $('#quiz').hidden = true; qNext.hidden = true;
-    $('#endScore').textContent = qRight + ' / ' + CHECK.length;
+    const outOf = (v) => Math.round(v) + ' / ' + CHECK.length;
+    setNumber($('#endScore'), 0, outOf);
     $('#endMsg').textContent = endMessage(qRight, CHECK.length);
     appear($('#quizEnd'));
-    if (qRight >= CHECK.length * 0.8) { Sound.play('win'); confetti(); }
+    countTo($('#endScore'), qRight, { dur: 900, fmt: outOf });
+    if (qRight >= CHECK.length * 0.8) { Sound.play('win'); confetti(); rain('💵', 20); }
   });
   $('#againBtn').addEventListener('click', renderQuiz);
 
