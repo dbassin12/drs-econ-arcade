@@ -210,6 +210,30 @@ button { font: inherit; color: inherit; }
 .jobs li.done { color: var(--green); border-color: var(--green-dark); }
 .jobs li.done::after { content: ' +$20'; font-family: var(--font-mono); }
 
+/* ===== SCENE 2.5: WHAT THEY GAINED ===== */
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.day { display: flex; flex-direction: column; gap: .55rem; padding: .8rem; transition: border-color .2s, box-shadow .2s; }
+.day.live { border-color: var(--green); box-shadow: 0 0 18px var(--green-glow); }
+.day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .6rem; }
+.day-title { font-weight: 900; font-size: 1.05rem; }
+.stash { display: flex; align-items: center; gap: .4rem; font: 700 .72rem var(--font-mono); color: var(--text2); white-space: nowrap; }
+.crew { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.mate { position: relative; display: flex; flex-direction: column; align-items: center; gap: .2rem; text-align: center; min-width: 0; }
+.mate .avatar { width: 2.8rem; height: 2.8rem; font-size: 1.45rem; }
+.mate .who { font-size: .7rem; font-weight: 800; line-height: 1.1; min-height: 1.55rem; display: flex; align-items: center; }
+.mate .slot { width: 2.8rem; height: 2.8rem; border: 2px dashed var(--border); border-radius: var(--radius-sm); display: grid; place-items: center; font: 1.5rem/1 var(--emoji); }
+.mate .slot.full { border-style: solid; border-color: var(--gold-dark); background: var(--bg2); }
+.mate .thing { font-size: .64rem; font-weight: 800; line-height: 1.1; min-height: 1.45rem; color: var(--gold); }
+.mate .zz { position: absolute; top: -.35rem; left: calc(50% + .7rem); font: 1rem/1 var(--emoji); }
+.day-note { font-size: .95rem; font-weight: 700; color: var(--text2); min-height: 2.7rem; }
+.gain-why { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; align-items: start; }
+.reveal ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+.reveal li { font-size: 1rem; color: var(--text2); }
+.reveal li b { color: var(--text); }
+.reveal .label { font: 700 .72rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.reveal.limits { border-color: var(--blue-dark); }
+.reveal.limits .label { color: var(--blue); }
+
 /* ===== SCENE 3: THE CHAIN ===== */
 .chain-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-areas: "meters meters" "stops stops" "narr chart"; gap: 10px; }
 .chain-top { display: contents; }
@@ -360,8 +384,13 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
   h1 { font-size: 1.45rem; }
   .brand { flex: 1 1 auto; }
   .brand .tag { display: none; }
-  .steps { order: 3; flex: 1 1 100%; justify-content: space-between; }
-  .step { padding: 0; flex: 1 1 48px; }
+  .steps { order: 3; flex: 1 1 100%; gap: 0; }
+  .step { padding: 0; flex: 1 1 48px; border-radius: 0; margin-left: -2px; position: relative; }
+  .step:first-child { margin-left: 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+  .step:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .step[aria-current="step"] { z-index: 1; }
+  .days, .gain-why { grid-template-columns: minmax(0, 1fr); }
+  .day { padding: .7rem .5rem; }
   .step[aria-current="step"] .t { display: none; }
   .split, .lab, .ways, .trade-under { grid-template-columns: minmax(0, 1fr); }
   .examples, .mistakes, .takeaways, .try { grid-template-columns: minmax(0, 1fr); }
@@ -408,6 +437,7 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
   <nav class="steps" aria-label="Lesson steps">
     <button class="step" type="button" data-go="trade"><span class="n">1</span><span class="t">The trade</span></button>
     <button class="step" type="button" data-go="twenty"><span class="n">2</span><span class="t">One $20 bill</span></button>
+    <button class="step" type="button" data-go="gain"><span class="n">2.5</span><span class="t">What they gained</span></button>
     <button class="step" type="button" data-go="chain"><span class="n">3</span><span class="t">The chain</span></button>
     <button class="step" type="button" data-go="lab"><span class="n">4</span><span class="t">Change the habit</span></button>
     <button class="step" type="button" data-go="math"><span class="n">5</span><span class="t">The shortcut</span></button>
@@ -484,7 +514,7 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
         <p><b>Count the dollars:</b> one $20 bill. Nobody printed anything.</p>
         <p><b>Count the paychecks:</b> five friends each earned $20. That is $100 of income.</p>
         <p class="big">The multiplier does not count dollars. It counts paychecks.</p>
-        <p>If they kept spending all of it, this would never stop. Real people save some of what they earn. Watch what that does.</p>
+        <p>Fair pushback: it is still one $20 changing hands. So is anyone actually better off?</p>
       </div>
     </div>
   </div>
@@ -492,6 +522,52 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
     <button class="btn btn-ghost btn-sm" type="button" data-reset="twenty">Reset</button>
     <span class="spacer"></span>
     <button class="btn" type="button" id="ringBtn" data-primary>Spend the $20</button>
+  </div>
+</section>
+
+<!-- ============ 2.5 WHAT THEY GAINED ============ -->
+<section class="scene" id="scene-gain" data-scene="gain" aria-labelledby="h-gain">
+  <header class="scene-head">
+    <p class="kicker">The pushback</p>
+    <h1 id="h-gain">“It’s the same $20. Did anyone actually gain anything?”</h1>
+    <p class="lead">Run the same afternoon two ways and compare what is left at the end.</p>
+  </header>
+  <div class="days">
+    <div class="panel day" id="day1">
+      <div class="day-head"><div class="day-title">Day 1: the $20 stays in the drawer</div><div class="stash"><span class="billchip">$20</span><span>in the drawer</span></div></div>
+      <div class="crew" id="crew1"></div>
+      <div class="meters two compact">
+        <div class="meter blue"><div class="k">Money at the end</div><div class="v">$20</div><div class="s">same as the morning</div></div>
+        <div class="meter gold"><div class="k">Things made</div><div class="v" id="made1">0</div><div class="s" id="made1Sub">nothing yet</div></div>
+      </div>
+      <p class="day-note" id="note1" aria-live="polite"></p>
+    </div>
+    <div class="panel day" id="day2">
+      <div class="day-head"><div class="day-title">Day 2: the $20 gets spent</div><div class="stash"><span class="billchip">$20</span><span>in play</span></div></div>
+      <div class="crew" id="crew2"></div>
+      <div class="meters two compact">
+        <div class="meter blue"><div class="k">Money at the end</div><div class="v">$20</div><div class="s">same as the morning</div></div>
+        <div class="meter gold"><div class="k">Things made</div><div class="v" id="made2">0</div><div class="s" id="made2Sub">nothing yet</div></div>
+      </div>
+      <p class="day-note" id="note2" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="gain-why">
+    <div class="panel reveal" id="gainReveal" hidden>
+      <div class="label">What they gained</div>
+      <ul id="gainPoints"></ul>
+      <p class="big" id="gainBig"></p>
+    </div>
+    <div class="panel reveal limits" id="gainLimits" hidden>
+      <div class="label">Two things to be straight about</div>
+      <ul id="gainCatches"></ul>
+      <p id="gainBridge"></p>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-ghost btn-sm" type="button" data-reset="gain">Reset</button>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="gainBtn" data-primary>Run day 1</button>
   </div>
 </section>
 
@@ -671,22 +747,49 @@ function totals(amount, mpc, mode) {
 const TRADE = { price: 30000 };
 
 const RING = [
-  { icon: '❄️', who: 'Shovels snow' },
-  { icon: '✂️', who: 'Cuts hair' },
-  { icon: '🧽', who: 'Washes cars' },
-  { icon: '📐', who: 'Tutors math' },
-  { icon: '🔧', who: 'Fixes bikes' }
+  { icon: '❄️', who: 'Shovels snow', name: 'Shoveler' },
+  { icon: '✂️', who: 'Cuts hair', name: 'Barber' },
+  { icon: '🧽', who: 'Washes cars', name: 'Car washer' },
+  { icon: '📐', who: 'Tutors math', name: 'Tutor' },
+  { icon: '🔧', who: 'Fixes bikes', name: 'Bike fixer' }
 ];
 const RING_BILL = 20;
 const RING_START = 'The snow shoveler has the $20. He needs a haircut.';
 const RING_STEPS = [
-  { from: 0, to: 1, job: 'haircut', line: 'The shoveler pays $20 for a haircut. The barber just earned $20.' },
-  { from: 1, to: 2, job: 'car wash', line: 'The barber spends that same $20 on a car wash. The car washer just earned $20.' },
-  { from: 2, to: 3, job: 'math lesson', line: 'The car washer spends it on a math lesson. The tutor just earned $20.' },
-  { from: 3, to: 4, job: 'bike tune-up', line: 'The tutor spends it on a bike tune-up. The bike fixer just earned $20.' },
-  { from: 4, to: 0, job: 'cleared driveway', line: 'The bike fixer spends it on getting his driveway cleared. The shoveler just earned $20.' }
+  { from: 0, to: 1, job: 'haircut', thing: '💇', line: 'The shoveler pays $20 for a haircut. The barber just earned $20.' },
+  { from: 1, to: 2, job: 'car wash', thing: '🚗', line: 'The barber spends that same $20 on a car wash. The car washer just earned $20.' },
+  { from: 2, to: 3, job: 'math lesson', thing: '📚', line: 'The car washer spends it on a math lesson. The tutor just earned $20.' },
+  { from: 3, to: 4, job: 'bike tune-up', thing: '🚲', line: 'The tutor spends it on a bike tune-up. The bike fixer just earned $20.' },
+  { from: 4, to: 0, job: 'cleared driveway', thing: '🏡', line: 'The bike fixer spends it on getting his driveway cleared. The shoveler just earned $20.' }
 ];
 const RING_END = 'The $20 is back where it started. One bill, five jobs, $100 of income.';
+
+/* Scene 2.5 runs the ring's afternoon twice: once with the $20 left in a drawer, once with it spent.
+   Same money both days; the only difference is the five things that got made. */
+const GAIN = {
+  day1: { before: 'Five friends with free time and skills. The $20 sits in a drawer.', after: 'Nobody bought anything, so nobody made anything. The $20 is still $20.', sub: 'still nothing' },
+  day2: { before: 'Same friends, same $20. This time they spend it.', after: 'Same $20 at the end. Plus a haircut, a clean car, a math lesson, a tuned-up bike and a clear driveway.', sub: 'price tags add up to $100' },
+  points: [
+    { lead: 'Both days end with the same $20.', rest: 'So the money was never the gain.' },
+    { lead: 'Day 2 has five things in it that Day 1 does not.', rest: 'That is the gain.' },
+    { lead: 'Nobody got it for free.', rest: 'Each friend gave an hour of work and got something he wanted more.' },
+    { lead: 'The $100 is those five price tags added up.', rest: 'That is all GDP is: stuff that got made, counted in dollars.' }
+  ],
+  big: 'The $20 did not multiply. The stuff did.',
+  catches: [
+    { lead: 'Nobody’s bank balance grew.', rest: 'They got to use more today. That is income, not wealth.' },
+    { lead: 'It only works if people have free time.', rest: 'If everyone is already fully booked, more spending just pushes prices up. That is why the multiplier matters most in a recession.' }
+  ],
+  bridge: 'One more thing. If they kept spending all of it, this would never stop. Real people save some of what they earn. Watch what that does.'
+};
+/** One row per friend: the job he did for someone and the thing someone did for him. */
+function gainRows() {
+  return RING.map(function (f, i) {
+    var sold = RING_STEPS.filter(function (s) { return s.to === i; })[0];
+    var bought = RING_STEPS.filter(function (s) { return s.from === i; })[0];
+    return { icon: f.icon, name: f.name, gave: sold.job, got: bought.job, thing: bought.thing };
+  });
+}
 
 const CHAIN = {
   amount: 1000, mpc: 0.8, named: 6, shown: 30,
@@ -937,7 +1040,7 @@ function endMessage(right, total) {
   function bill(text, cls) { return el('span', 'billchip' + (cls ? ' ' + cls : ''), text); }
 
   /* ===== NAVIGATION ===== */
-  const ORDER = ['trade', 'twenty', 'chain', 'lab', 'math', 'check'];
+  const ORDER = ['trade', 'twenty', 'gain', 'chain', 'lab', 'math', 'check'];
   const enter = {};
   let current = null;
   let busy = false;
@@ -1076,10 +1179,85 @@ function endMessage(right, total) {
       /* the conclusion takes the story line's place: the ring already shows who earned what */
       ringNarr.hidden = true; ringJobs.hidden = true;
       appear($('#ringReveal')); Sound.play('win');
-      ringBtn.textContent = 'Now add saving';
+      ringBtn.textContent = 'Did anyone gain?';
       bringIn($('#ringReveal'));
     } else ringBtn.textContent = 'Spend it again';
     ringBtn.disabled = false; busy = false;
+  });
+
+  /* ===== 2.5 WHAT THEY GAINED: the same afternoon twice, with and without the $20 moving ===== */
+  const gainBtn = $('#gainBtn');
+  const whole = (v) => String(Math.round(v));
+  let gainStep = 0, crews = [];
+  function buildCrew(host) {
+    const mates = gainRows().map((r) => {
+      const node = el('div', 'mate'), avatar = el('div', 'avatar', r.icon), slot = el('div', 'slot'), thing = el('div', 'thing');
+      avatar.setAttribute('aria-hidden', 'true');
+      node.appendChild(avatar); node.appendChild(el('div', 'who', r.name)); node.appendChild(slot); node.appendChild(thing);
+      return { node, avatar, slot, thing, row: r };
+    });
+    host.replaceChildren.apply(host, mates.map((m) => m.node));
+    return mates;
+  }
+  function points(host, list) {
+    host.replaceChildren.apply(host, list.map((x) => { const li = el('li'); li.appendChild(el('b', '', x.lead)); li.appendChild(document.createTextNode(' ' + x.rest)); return li; }));
+  }
+  function renderGain() {
+    gainStep = 0;
+    crews = [buildCrew($('#crew1')), buildCrew($('#crew2'))];
+    setNumber($('#made1'), 0, whole); setNumber($('#made2'), 0, whole);
+    $('#made1Sub').textContent = 'nothing yet'; $('#made2Sub').textContent = 'nothing yet';
+    $('#note1').textContent = GAIN.day1.before; $('#note2').textContent = GAIN.day2.before;
+    $('#day1').classList.remove('live'); $('#day2').classList.remove('live');
+    points($('#gainPoints'), GAIN.points); points($('#gainCatches'), GAIN.catches);
+    $('#gainBig').textContent = GAIN.big; $('#gainBridge').textContent = GAIN.bridge;
+    $('#gainReveal').hidden = true; $('#gainLimits').hidden = true;
+    gainBtn.textContent = 'Run day 1';
+  }
+  async function runDrawerDay() {
+    const day = $('#day1');
+    if (window.innerWidth <= 760) bringIn(day);
+    day.classList.add('live');
+    for (const m of crews[0]) {
+      const z = el('span', 'zz', '💤'); z.setAttribute('aria-hidden', 'true');
+      m.node.appendChild(z); pop(z); Sound.play('tick');
+      await wait(280);
+    }
+    await wait(300);
+    $('#made1Sub').textContent = GAIN.day1.sub; shake($('#made1')); Sound.play('save');
+    $('#note1').textContent = GAIN.day1.after;
+    day.classList.remove('live');
+  }
+  async function runSpendDay() {
+    const day = $('#day2'), mates = crews[1];
+    if (window.innerWidth <= 760) bringIn(day);
+    day.classList.add('live');
+    for (let i = 0; i < RING_STEPS.length; i += 1) {
+      const st = RING_STEPS[i], buyer = mates[st.from], seller = mates[st.to];
+      Sound.play('coin');
+      await fly(buyer.avatar, seller.avatar, { count: 1, text: money(RING_BILL), wide: true, dur: 520 });
+      pop(seller.avatar);
+      /* what the $20 bought goes back to the friend who paid for it, and stays */
+      await fly(seller.avatar, buyer.slot, { count: 1, kind: 'emoji', text: st.thing, dur: 460 });
+      buyer.slot.textContent = st.thing; buyer.slot.classList.add('full'); buyer.thing.textContent = st.job;
+      pop(buyer.slot); Sound.play('pop');
+      countTo($('#made2'), i + 1, { dur: 200, fmt: whole });
+    }
+    await wait(350);
+    $('#made2Sub').textContent = GAIN.day2.sub; pop($('#made2')); Sound.play('win');
+    $('#note2').textContent = GAIN.day2.after;
+    day.classList.remove('live');
+  }
+  gainBtn.addEventListener('click', async () => {
+    if (busy) return;
+    if (gainStep >= 4) { next(); return; }
+    busy = true; gainBtn.disabled = true;
+    if (gainStep === 0) { await runDrawerDay(); gainBtn.textContent = 'Run day 2'; }
+    else if (gainStep === 1) { await runSpendDay(); gainBtn.textContent = 'What did they gain?'; }
+    else if (gainStep === 2) { appear($('#gainReveal')); Sound.play('correct'); bringIn($('#gainReveal')); gainBtn.textContent = 'What is the catch?'; }
+    else { appear($('#gainLimits')); Sound.play('pop'); bringIn($('#gainLimits')); gainBtn.textContent = 'Now add saving'; }
+    gainStep += 1;
+    gainBtn.disabled = false; busy = false;
   });
 
   /* ===== CHARTS: one column per stop, the saved slice on top of the slice passed on ===== */
@@ -1354,9 +1532,9 @@ function endMessage(right, total) {
   $('#againBtn').addEventListener('click', renderQuiz);
 
   /* ===== BOOT ===== */
-  const renders = { trade: renderTrade, twenty: renderRing, chain: renderChain };
+  const renders = { trade: renderTrade, twenty: renderRing, gain: renderGain, chain: renderChain };
   $$('[data-reset]').forEach((b) => b.addEventListener('click', () => { if (busy) return; renders[b.dataset.reset](); window.scrollTo(0, 0); }));
-  renderTrade(); renderRing(); renderChain(); renderLab(); renderMath(); renderTeams(); renderQuiz();
+  renderTrade(); renderRing(); renderGain(); renderChain(); renderLab(); renderMath(); renderTeams(); renderQuiz();
   go(location.hash.slice(1) || ORDER[0], { quiet: true });
 }());
 </script>

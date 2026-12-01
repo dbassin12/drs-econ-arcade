@@ -17,7 +17,7 @@ function content() {
   const block = blocks.map((b) => b.replace(/^<script>|<\/script>$/g, '')).find((b) => /const CHECK = /.test(b));
   assert.ok(block, 'the content block exists');
   const sandbox = {};
-  vm.runInNewContext(block + '\n;this.__out = { tidy, money, dec, multText, spendingMultiplier, taxMultiplier, rounds, totals, TRADE, RING, RING_BILL, RING_START, RING_STEPS, RING_END, CHAIN, chainLine, LAB, labNote, FORMULAS, EXAMPLES, MISTAKES, CHECK, endMessage };', sandbox);
+  vm.runInNewContext(block + '\n;this.__out = { tidy, money, dec, multText, spendingMultiplier, taxMultiplier, rounds, totals, TRADE, RING, RING_BILL, RING_START, RING_STEPS, RING_END, GAIN, gainRows, CHAIN, chainLine, LAB, labNote, FORMULAS, EXAMPLES, MISTAKES, CHECK, endMessage };', sandbox);
   return sandbox.__out;
 }
 
@@ -103,6 +103,31 @@ test('the $20 ring is one closed loop and five jobs make $100', () => {
   assert.equal(C.RING_STEPS[4].to, 0, 'the bill ends where it started');
   assert.deepEqual(Array.from(C.RING_STEPS, (s) => s.to).sort(), [0, 1, 2, 3, 4], 'everyone gets paid exactly once');
   assert.ok(C.RING_END.includes(C.money(C.RING_BILL * C.RING_STEPS.length)));
+});
+
+test('scene 2.5: every friend gives one job and gets a different one, and the gain is the five things', () => {
+  const rows = Array.from(C.gainRows());
+  const jobs = Array.from(C.RING_STEPS, (s) => s.job).sort();
+  assert.equal(rows.length, 5);
+  rows.forEach((r) => {
+    assert.ok(r.name && r.icon && r.thing, r.name + ' has a name, a face and a thing to hold');
+    assert.notEqual(r.gave, r.got, r.name + ' does not buy his own work');
+  });
+  assert.deepEqual(rows.map((r) => r.gave).sort(), jobs, 'each job is done once');
+  assert.deepEqual(rows.map((r) => r.got).sort(), jobs, 'each job is bought once');
+  assert.deepEqual(rows.map((r) => r.got), Array.from(C.RING_STEPS, (s) => s.job), 'the order matches the ring, so day 2 replays scene 2');
+  const worth = C.money(C.RING_BILL * C.RING_STEPS.length);
+  assert.equal(worth, '$100');
+  assert.ok(C.GAIN.day2.sub.includes(worth), 'day 2 prices the five things at ' + worth);
+  assert.ok(C.GAIN.points.some((x) => x.lead.includes(worth)), 'the explanation names the ' + worth);
+  assert.equal(C.GAIN.points.length, 4);
+  assert.equal(C.GAIN.catches.length, 2);
+  Array.from(C.GAIN.points).concat(Array.from(C.GAIN.catches)).forEach((x) => {
+    assert.match(x.lead, /\.$/);
+    assert.match(x.rest, /\.$/);
+  });
+  [C.GAIN.day1.before, C.GAIN.day1.after, C.GAIN.day2.before, C.GAIN.day2.after, C.GAIN.big, C.GAIN.bridge].forEach((t) => assert.ok(t.length > 20 && /\.$/.test(t)));
+  assert.ok(C.GAIN.day1.after.includes('$' + C.RING_BILL) && C.GAIN.day2.after.includes('$' + C.RING_BILL), 'both days end on the same $20');
 });
 
 test('the lab reads sensibly at every slider stop in both modes', () => {

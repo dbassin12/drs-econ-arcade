@@ -87,7 +87,7 @@ clicks through with the class, built to fix one idea that did not land.
 
 | Lesson | Topic | What it does |
 |--------|-------|--------------|
-| [Follow the $1,000](https://dbassin12.github.io/drs-econ-arcade/lessons/multiplier/) | 3.2 | Answers "how can there be more money?" in six scenes: an even trade, one $20 bill around five friends, the $1,000 spending chain with saving as the leak, a lab for the MPC and the tax cut, the formulas, and ten exam-voice check questions with a team scoreboard |
+| [Follow the $1,000](https://dbassin12.github.io/drs-econ-arcade/lessons/multiplier/) | 3.2 | Answers "how can there be more money?" in seven scenes: an even trade, one $20 bill around five friends, a scene 2.5 that runs that afternoon with and without the $20 moving to show the gain is the things made, the $1,000 spending chain with saving as the leak, a lab for the MPC and the tax cut, the formulas, and ten exam-voice check questions with a team scoreboard |
 
 A lesson is one self-contained file: the arcade's palette and fonts are embedded and it loads nothing
 from anywhere, so the same file also opens from a Schoology upload. Arrow keys and a clicker drive it.
