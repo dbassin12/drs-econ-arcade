@@ -49,6 +49,10 @@ teacher owns that receives initials and scores on every new personal best.
 │   └── SETUP.md                  # how the teacher deploys it
 ├── review/
 │   └── unit-1/index.html         # Unit 1 test review: scores and the curve, AP score calculator, reteach labs
+├── lessons/
+│   └── multiplier/
+│       ├── index.html            # Follow the $1,000: the multiplier (3.2) as a six-scene projector lesson
+│       └── multiplier.test.js    # recomputes every number and answer key in the lesson
 ├── tools/
 │   └── bump-assets.js            # stamps ?v= on every shared-asset reference; run after a shared/ change
 ├── .gitignore
@@ -75,6 +79,19 @@ during play; every game also has a keyboard route.
 | Graph Doctor | the doctor on call | drop a stethoscope on the planted error | graph labeling across the five markets |
 | The Investor | an investor | drag coins between buckets before the Fed speaks | 4.1, 4.2, 4.6 |
 | Crisis Country | a finance minister | drag a policy card onto the desk | the policy toolkit, Units 3–6 |
+
+## Lessons
+
+A lesson is not a game: no hearts, no medals, no leaderboard. It is a page the teacher projects and
+clicks through with the class, built to fix one idea that did not land.
+
+| Lesson | Topic | What it does |
+|--------|-------|--------------|
+| [Follow the $1,000](https://dbassin12.github.io/drs-econ-arcade/lessons/multiplier/) | 3.2 | Answers "how can there be more money?" in six scenes: an even trade, one $20 bill around five friends, the $1,000 spending chain with saving as the leak, a lab for the MPC and the tax cut, the formulas, and ten exam-voice check questions with a team scoreboard |
+
+A lesson is one self-contained file: the arcade's palette and fonts are embedded and it loads nothing
+from anywhere, so the same file also opens from a Schoology upload. Arrow keys and a clicker drive it.
+Its math and answer keys are held by `node --test lessons/*/*.test.js`.
 
 ## Run it locally
 
